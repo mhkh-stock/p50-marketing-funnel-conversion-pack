@@ -3,7 +3,7 @@
 -- Attribution: last-click store truth. ROAS/CAC use NET revenue
 -- (refunds removed) and paid channels only.
 
--- Q1. Headline KPIs for the whole 90 days
+-- Q1. Headline KPIs for the whole period
 SELECT SUM(sessions) AS sessions,
        SUM(orders_paid) AS orders,
        ROUND(100.0 * SUM(orders_paid) / SUM(sessions), 2) AS cr_pct,
@@ -58,24 +58,44 @@ SELECT week_start, sessions, orders_paid,
 FROM v_weekly_funnel
 ORDER BY week_start;
 
--- Q7. Tracking-gap detector: days whose view rate collapses
--- (median daily view rate is ~45%, gap days near 19%; the TikTok
--- bot day 2026-11-08 sits at 28.7% and is separated by Q8)
+-- Q7. Tracking-gap detector: days whose view rate collapses below
+-- 0.6x the median daily view rate (the same rule analysis.py uses;
+-- a fixed percentage threshold would misfire on a store whose
+-- normal view rate differs from this SAMPLE's ~45%)
+WITH rates AS (
+    SELECT date, sessions, product_views, orders_paid,
+           1.0 * product_views / sessions AS r
+    FROM v_daily_total WHERE sessions > 0),
+ranked AS (
+    SELECT *, ROW_NUMBER() OVER (ORDER BY r) AS rn,
+           COUNT(*) OVER () AS cnt FROM rates),
+med AS (
+    SELECT AVG(r) AS m FROM ranked
+    WHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2))
 SELECT date, sessions, product_views, orders_paid,
-       ROUND(100.0 * product_views / sessions, 1) AS view_pct
-FROM v_daily_total
-WHERE 1.0 * product_views / sessions < 0.25
+       ROUND(100.0 * r, 1) AS view_pct
+FROM rates
+WHERE r < 0.6 * (SELECT m FROM med)
 ORDER BY date;
 
--- Q8. Bot-spike detector: TikTok days with session floods
-SELECT date, SUM(sessions) AS sessions, SUM(product_views) AS views,
-       ROUND(100.0 * SUM(product_views) / SUM(sessions), 1) AS view_pct,
-       SUM(orders_paid) AS orders
-FROM fact_funnel_daily
-WHERE channel = 'TikTok'
-GROUP BY date
-HAVING SUM(sessions) > 6000
-ORDER BY date;
+-- Q8. Bot-spike detector: any channel-day whose sessions flood past
+-- 1.8x that channel's own median day while its view rate collapses
+-- under 10% (relative to the channel, not a fixed session count)
+WITH cd AS (
+    SELECT channel, date, SUM(sessions) AS s,
+           SUM(product_views) AS v, SUM(orders_paid) AS o
+    FROM fact_funnel_daily GROUP BY channel, date),
+ranked AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY channel ORDER BY s) AS rn,
+           COUNT(*) OVER (PARTITION BY channel) AS cnt FROM cd),
+med AS (
+    SELECT channel, AVG(s) AS m FROM ranked
+    WHERE rn IN ((cnt + 1) / 2, (cnt + 2) / 2) GROUP BY channel)
+SELECT cd.channel, cd.date, cd.s AS sessions, cd.v AS views,
+       ROUND(100.0 * cd.v / cd.s, 1) AS view_pct, cd.o AS orders
+FROM cd JOIN med ON med.channel = cd.channel
+WHERE cd.s > 1.8 * med.m AND cd.s > 0 AND 1.0 * cd.v / cd.s < 0.10
+ORDER BY cd.date, cd.channel;
 
 -- Q9. Attribution double-count: platform claims vs last-click truth
 SELECT p.platform,

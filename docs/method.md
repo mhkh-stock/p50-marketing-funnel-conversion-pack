@@ -43,9 +43,12 @@ not hidden.
 - **Two-proportion z-tests** for named pairs (best vs worst,
   Google vs Meta, desktop vs mobile).
 - P-values that underflow are reported as **p < 0.001**, never
-  p = 0. The chi-square survival function is verified in
+  p = 0 (the summary JSON stores them as null with a `<0.001`
+  display string). The chi-square survival function is verified in
   `src/checks.py` against known critical values and numerical
-  integration of the pdf.
+  integration of the pdf. A rate with a zero denominator (a channel
+  with no sessions, spend but no orders) is reported as n/a, never
+  0 or infinity.
 
 ## Data-quality traps — detection, not deletion
 
@@ -64,13 +67,22 @@ not hidden.
 
 ## Reuse on real client data
 
-1. Export daily rows with the exact columns of
-   `data/raw/funnel_daily_SAMPLE.csv` (see `data/README.md`):
-   analytics sessions/stages by channel × device, ad spend by
-   channel, store orders/revenue/refunds by last-click channel.
+1. Export daily rows with the columns of
+   `data/raw/funnel_daily_SAMPLE.csv` (see `data/README.md`; column
+   order may differ, a UTF-8 BOM is fine): analytics
+   sessions/stages by channel × device, ad spend by channel, store
+   orders/revenue/refunds by last-click channel. Any dates,
+   channels and devices work — a channel launched mid-period, a
+   third device, a 30-day export. A channel counts as paid when it
+   has spend on any day or appears in the claims file.
 2. Replace the CSVs, run `python3 src/run_all.py --skip-generate`.
    **Never** run the default rebuild on client data — it regenerates
-   the SAMPLE and would overwrite the client's files.
+   the SAMPLE and would overwrite the client's files. The
+   platform-claims CSV is optional: absent or header-only simply
+   skips the double-count check. Invalid rows (bad dates,
+   non-integer or negative counts, duplicate
+   date × channel × device, broken monotonicity) stop the build
+   with the row named, and the previous database is left untouched.
 3. If a channel is missing device split or spend, say so in the
    delivery note; do not invent a split.
 4. Compare platform claims (optional second CSV) before any budget

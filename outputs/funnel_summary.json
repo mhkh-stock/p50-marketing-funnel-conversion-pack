@@ -6,6 +6,11 @@
     "days": 90
   },
   "attribution": "last-click (store truth); platform claims shown separately, never summed",
+  "paid_channels": [
+    "Meta Ads",
+    "Google Ads",
+    "TikTok"
+  ],
   "total": {
     "sessions": 746782,
     "product_views": 323921,
@@ -255,39 +260,6 @@
     }
   },
   "devices": {
-    "desktop": {
-      "device": "desktop",
-      "sessions": 126204,
-      "product_views": 78830,
-      "add_to_cart": 32418,
-      "checkout_start": 19990,
-      "orders_paid": 13709,
-      "net_revenue_pkr": 60928650,
-      "spend_pkr": 0,
-      "gross_revenue_pkr": 60928650,
-      "refunds_pkr": 0,
-      "refund_orders": 0,
-      "product_views_rate": 0.6246236252416723,
-      "dropoff_sessions_to_product_views": 0.37537637475832775,
-      "add_to_cart_rate": 0.4112393758721299,
-      "dropoff_product_views_to_add_to_cart": 0.5887606241278701,
-      "checkout_start_rate": 0.616632734900364,
-      "dropoff_add_to_cart_to_checkout_start": 0.38336726509963603,
-      "orders_paid_rate": 0.6857928964482242,
-      "dropoff_checkout_start_to_orders_paid": 0.31420710355177583,
-      "conversion_rate": 0.10862571709296061,
-      "cr_ci95_low": 0.10692086099545195,
-      "cr_ci95_high": 0.110354398147364,
-      "aov_net_pkr": 4444.427018746808,
-      "cac_pkr": null,
-      "roas_net": null,
-      "roas_gross": null,
-      "cost_per_sessions": null,
-      "cost_per_product_views": null,
-      "cost_per_add_to_cart": null,
-      "cost_per_checkout_start": null,
-      "cost_per_orders_paid": null
-    },
     "mobile": {
       "device": "mobile",
       "sessions": 620578,
@@ -295,11 +267,11 @@
       "add_to_cart": 81060,
       "checkout_start": 44482,
       "orders_paid": 27898,
+      "spend_pkr": 22095650,
+      "gross_revenue_pkr": 120788030,
+      "refunds_pkr": 5655140,
       "net_revenue_pkr": 115132890,
-      "spend_pkr": 0,
-      "gross_revenue_pkr": 115132890,
-      "refunds_pkr": 0,
-      "refund_orders": 0,
+      "refund_orders": 1400,
       "product_views_rate": 0.3949398786292779,
       "dropoff_sessions_to_product_views": 0.6050601213707221,
       "add_to_cart_rate": 0.33073429868905835,
@@ -311,15 +283,52 @@
       "conversion_rate": 0.044954864658431334,
       "cr_ci95_low": 0.04444214977455294,
       "cr_ci95_high": 0.04547321308500205,
+      "aov_gross_pkr": 4329.630439458026,
       "aov_net_pkr": 4126.922718474442,
-      "cac_pkr": null,
-      "roas_net": null,
-      "roas_gross": null,
-      "cost_per_sessions": null,
-      "cost_per_product_views": null,
-      "cost_per_add_to_cart": null,
-      "cost_per_checkout_start": null,
-      "cost_per_orders_paid": null
+      "refund_rate": 0.05018280880349846,
+      "cac_pkr": 792.0155566707291,
+      "roas_net": 5.210658659057326,
+      "roas_gross": 5.466597723986395,
+      "cost_per_sessions": 35.604952157504776,
+      "cost_per_product_views": 90.15284118959896,
+      "cost_per_add_to_cart": 272.5838884776709,
+      "cost_per_checkout_start": 496.732386133717,
+      "cost_per_orders_paid": 792.0155566707291
+    },
+    "desktop": {
+      "device": "desktop",
+      "sessions": 126204,
+      "product_views": 78830,
+      "add_to_cart": 32418,
+      "checkout_start": 19990,
+      "orders_paid": 13709,
+      "spend_pkr": 5621700,
+      "gross_revenue_pkr": 63651400,
+      "refunds_pkr": 2722750,
+      "net_revenue_pkr": 60928650,
+      "refund_orders": 626,
+      "product_views_rate": 0.6246236252416723,
+      "dropoff_sessions_to_product_views": 0.37537637475832775,
+      "add_to_cart_rate": 0.4112393758721299,
+      "dropoff_product_views_to_add_to_cart": 0.5887606241278701,
+      "checkout_start_rate": 0.616632734900364,
+      "dropoff_add_to_cart_to_checkout_start": 0.38336726509963603,
+      "orders_paid_rate": 0.6857928964482242,
+      "dropoff_checkout_start_to_orders_paid": 0.31420710355177583,
+      "conversion_rate": 0.10862571709296061,
+      "cr_ci95_low": 0.10692086099545195,
+      "cr_ci95_high": 0.110354398147364,
+      "aov_gross_pkr": 4643.037420672551,
+      "aov_net_pkr": 4444.427018746808,
+      "refund_rate": 0.04566343278138449,
+      "cac_pkr": 410.0736742286089,
+      "roas_net": 10.838118362772827,
+      "roas_gross": 11.322446946653148,
+      "cost_per_sessions": 44.54454692402776,
+      "cost_per_product_views": 71.31422047443867,
+      "cost_per_add_to_cart": 173.41291874884323,
+      "cost_per_checkout_start": 281.2256128064032,
+      "cost_per_orders_paid": 410.0736742286089
     }
   },
   "weekly": [
@@ -483,15 +492,19 @@
   "stats": {
     "chi2_channel_x_converted": 27452.05174316836,
     "chi2_df": 5,
-    "chi2_p": 0.0,
+    "chi2_p": null,
+    "chi2_p_display": "<0.001",
     "best_channel": "WhatsApp",
     "worst_channel": "TikTok",
     "z_best_vs_worst": 161.257180546981,
-    "p_best_vs_worst": 0.0,
+    "p_best_vs_worst": null,
+    "p_best_vs_worst_display": "<0.001",
     "z_google_vs_meta": 31.58795859537082,
     "p_google_vs_meta": 5.4032693402260845e-219,
+    "p_google_vs_meta_display": "<0.001",
     "z_desktop_vs_mobile": 89.89606412800327,
-    "p_desktop_vs_mobile": 0.0
+    "p_desktop_vs_mobile": null,
+    "p_desktop_vs_mobile_display": "<0.001"
   },
   "traps": {
     "tracking_gap_days": [
@@ -500,6 +513,34 @@
       "2026-10-16"
     ],
     "median_daily_view_rate": 0.4508911472006255,
+    "bot_spike_days": [
+      {
+        "channel": "TikTok",
+        "date": "2026-11-08",
+        "sessions": 8500,
+        "view_rate": 0.06694117647058824
+      },
+      {
+        "channel": "TikTok",
+        "date": "2026-11-09",
+        "sessions": 7097,
+        "view_rate": 0.07031139918275328
+      },
+      {
+        "channel": "TikTok",
+        "date": "2026-11-10",
+        "sessions": 7154,
+        "view_rate": 0.06891249650545149
+      }
+    ],
+    "channel_median_daily_sessions": {
+      "Meta Ads": 1847.0,
+      "Google Ads": 1176.5,
+      "TikTok": 3307.5,
+      "Organic Search": 912.5,
+      "WhatsApp": 533.0,
+      "Referral": 377.0
+    },
     "tiktok_bot_spike_days": [
       "2026-11-08",
       "2026-11-09",
@@ -509,6 +550,7 @@
     "attribution_double_count": {
       "claimed_orders_total": 29763,
       "actual_paid_orders_lastclick": 24848,
+      "actual_claiming_platform_orders_lastclick": 24848,
       "overclaim_orders": 4915,
       "overclaim_pct": 0.1978026400515132,
       "by_platform": {

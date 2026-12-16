@@ -57,4 +57,7 @@ Star-ish SQLite: `fact_funnel_daily` + `dim_channel` + `dim_device`
 + `platform_reported`, views `v_channel_funnel`, `v_device_funnel`,
 `v_weekly_funnel` (Monday weeks), `v_daily_total`. The `.db` is
 built locally by `src/build_db.py` and is **not stored in the repo**
-(rebuildable; see `.gitignore`).
+(rebuildable; see `.gitignore`). The loader accepts any dates,
+channels and devices in the same columns (the 90 × 6 × 2 shape
+above is this SAMPLE, not a requirement) and derives paid channels
+from spend/claims; see `docs/method.md`.

@@ -63,12 +63,16 @@ GROUP BY channel;
 
 CREATE VIEW v_device_funnel AS
 SELECT device,
-       SUM(sessions)      AS sessions,
-       SUM(product_views) AS product_views,
-       SUM(add_to_cart)   AS add_to_cart,
-       SUM(checkout_start) AS checkout_start,
-       SUM(orders_paid)   AS orders_paid,
-       SUM(gross_revenue_pkr - refunds_pkr) AS net_revenue_pkr
+       SUM(sessions)          AS sessions,
+       SUM(product_views)     AS product_views,
+       SUM(add_to_cart)       AS add_to_cart,
+       SUM(checkout_start)    AS checkout_start,
+       SUM(orders_paid)       AS orders_paid,
+       SUM(spend_pkr)         AS spend_pkr,
+       SUM(gross_revenue_pkr) AS gross_revenue_pkr,
+       SUM(refunds_pkr)       AS refunds_pkr,
+       SUM(gross_revenue_pkr - refunds_pkr) AS net_revenue_pkr,
+       SUM(refund_orders)     AS refund_orders
 FROM fact_funnel_daily
 GROUP BY device;
 

@@ -89,7 +89,12 @@ only; chi-square + two-proportion z-tests; trap detectors that
 *find* the gap/bot days from the data (view-rate collapse,
 session flood) instead of being told. Workbook sheets are live
 SUMIFS/formulas over the daily data — replace the rows with real
-exports and everything recalculates. `src/checks.py` recomputes
+exports and everything recalculates. The pipeline is not tied to
+this SAMPLE's shape: any dates, channels and devices load (paid
+channels are derived from spend/platform claims, never assumed from
+the name), the platform-claims file is optional, and a broken export
+fails loudly with the offending row named instead of silently
+dropping or corrupting data. `src/checks.py` recomputes
 every number independently from the raw CSVs and cross-checks the
 JSON, CSVs, SQLite views, all 10 SQL queries, the
 LibreOffice-recalculated workbook, the PDF and this README.
